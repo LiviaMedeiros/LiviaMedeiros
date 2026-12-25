@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="puella-care" xmlns="http://www.w3.org/2000/svg" width="700" height="700" viewBox="-340 -340 680 680">
+  <style>
+    @keyframes reveal {
+      from { stroke-dashoffset: 1; opacity: .1; }
+      to { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @keyframes puella {
+      0%, 100% { stroke-width: 5; transform: scale(1); }
+      50% { stroke-width: 15; transform: scale(1.05); }
+    }
+    #puella-shapes {
+      filter: drop-shadow(5px 5px 5px #00000088);
+      transform-origin: 0 0;
+      animation: puella 12s ease-in-out infinite;
+    }
+    #puella-shapes > * {
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      stroke: #9845e7;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: reveal 1.1s cubic-bezier(.2, 1, .3, 1) forwards;
+      animation-delay: var(--delay, 0s);
+    }
+  </style>
+
+  <!-- R = 100. -->
+  <g id="puella-shapes">
+
+    <!-- rAxis = 3R = 3(100) = 300; dDiamond + hDiamond = 2R + R/2 = 2(100) + 100/2 = 250. -->
+    <line pathLength="1" x1="0" y1="-300" x2="0" y2="-250" style="--delay:0.95s"/>
+    <line pathLength="1" x1="-300" y1="0" x2="-250" y2="0" style="--delay:0.95s"/>
+    <line pathLength="1" x1="0" y1="300" x2="0" y2="250" style="--delay:0.95s"/>
+    <line pathLength="1" x1="300" y1="0" x2="250" y2="0" style="--delay:0.95s"/>
+
+    <!-- dDiamond - hDiamond = 2R - R/2 = 2(100) - 100/2 = 150; rCenter = R/2 = 100/2 = 50. -->
+    <line pathLength="1" x1="0" y1="-150" x2="0" y2="-50" style="--delay:0.95s"/>
+    <line pathLength="1" x1="-150" y1="0" x2="-50" y2="0" style="--delay:0.95s"/>
+    <line pathLength="1" x1="0" y1="150" x2="0" y2="50" style="--delay:0.95s"/>
+    <line pathLength="1" x1="150" y1="0" x2="50" y2="0" style="--delay:0.95s"/>
+
+    <!-- rMid = √((2R)² + (R/2)²) = √((2×100)² + (100/2)²) = 206.15528128088303.
+         xMidEnd = (rMid² - R² + (2R)²)/(4R) = (206.15528128088303² - 100² + 200²)/400 = 181.25.
+         yMidEnd = √(rMid² - xMidEnd²) = √(206.15528128088303² - 181.25²) = 98.2264602843857. -->
+    <path pathLength="1" d="M -50 -200 A 206.15528128088303 206.15528128088303 0 0 0 -181.25 -98.2264602843857" style="--delay:0.75s"/>
+    <path pathLength="1" d="M 50 -200 A 206.15528128088303 206.15528128088303 0 0 1 181.25 -98.2264602843857" style="--delay:0.75s"/>
+    <path pathLength="1" d="M -50 200 A 206.15528128088303 206.15528128088303 0 0 1 -181.25 98.2264602843857" style="--delay:0.75s"/>
+    <path pathLength="1" d="M 50 200 A 206.15528128088303 206.15528128088303 0 0 0 181.25 98.2264602843857" style="--delay:0.75s"/>
+
+    <!-- xSideEnd = R(2 + √3/2) = 100(2 + √3/2) = 286.60254037844385; ySideEnd = R/2 = 100/2 = 50.
+         rOuter = √(xSideEnd² + ySideEnd²) = √(286.60254037844385² + 50²) = 290.9312911176409.
+         xOuterTop = R/2 = 100/2 = 50; yOuterTop = √(rOuter² - xOuterTop²) = √(290.9312911176409² - 50²) = 286.60254037844385. -->
+    <path pathLength="1" d="M -50 -286.60254037844385 A 290.9312911176409 290.9312911176409 0 0 0 -286.60254037844385 -50" style="--delay:0.45s"/>
+    <path pathLength="1" d="M 50 -286.60254037844385 A 290.9312911176409 290.9312911176409 0 0 1 286.60254037844385 -50" style="--delay:0.45s"/>
+    <path pathLength="1" d="M -50 286.60254037844385 A 290.9312911176409 290.9312911176409 0 0 1 -286.60254037844385 50" style="--delay:0.45s"/>
+    <path pathLength="1" d="M 50 286.60254037844385 A 290.9312911176409 290.9312911176409 0 0 0 286.60254037844385 50" style="--delay:0.45s"/>
+
+    <!-- rInner = R = 100; endpoints = (±xSideEnd, ±ySideEnd). -->
+    <path pathLength="1" d="M -286.60254037844385 -50 A 100 100 0 1 1 -286.60254037844385 50" style="--delay:0.25s"/>
+    <path pathLength="1" d="M 286.60254037844385 -50 A 100 100 0 1 0 286.60254037844385 50" style="--delay:0.25s"/>
+
+    <!-- rCenter = R/2 = 100/2 = 50; rInner = R = 100. -->
+    <circle pathLength="1" cx="0" cy="0" r="50" style="--delay:0s"/>
+    <circle pathLength="1" cx="0" cy="0" r="100" style="--delay:0.1s"/>
+
+    <!-- dDiamond = 2R = 2(100) = 200; hDiamond = R/2 = 100/2 = 50; vertices offset by ±hDiamond. -->
+    <polygon pathLength="1" points="0,-250 50,-200 0,-150 -50,-200" style="--delay:0.6s"/>
+    <polygon pathLength="1" points="0,250 50,200 0,150 -50,200" style="--delay:0.6s"/>
+    <polygon pathLength="1" points="-200,-50 -150,0 -200,50 -250,0" style="--delay:0.6s"/>
+    <polygon pathLength="1" points="200,-50 150,0 200,50 250,0" style="--delay:0.6s"/>
+
+  </g>
+</svg>
